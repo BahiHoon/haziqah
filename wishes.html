@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wishes From Ainul :p</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            width: 90%;
+            max-width: 600px;
+        }
+
+        /* --- 8-BIT PIXEL HIJABI CARTOON --- */
+        .pixel-hijabi {
+            width: 72px;
+            height: 110px;
+            position: relative;
+            animation: bounce 0.6s infinite alternate cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* Hijab Top (White) */
+        .hijab-top {
+            position: absolute;
+            top: 0;
+            left: 6px;
+            width: 60px;
+            height: 50px;
+            background: #ffffff;
+            border: 6px solid #000;
+            box-shadow: inset -6px -6px 0 #e0e0e0;
+            z-index: 2;
+        }
+
+        /* Face Area */
+        .face-area {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            width: 36px;
+            height: 30px;
+            background: #ffdbac;
+            z-index: 3;
+        }
+
+        /* Eyes (Pixel Style) */
+        .pixel-eyes {
+            position: absolute;
+            top: 10px;
+            left: 6px;
+            width: 6px;
+            height: 6px;
+            background: #000;
+            box-shadow: 18px 0 0 #000;
+        }
+
+        /* Blush */
+        .pixel-blush {
+            position: absolute;
+            top: 18px;
+            left: 2px;
+            width: 6px;
+            height: 4px;
+            background: #ff7ebb;
+            box-shadow: 26px 0 0 #ff7ebb;
+        }
+
+        /* Hijab Drape/Bottom (White) */
+        .hijab-bottom {
+            position: absolute;
+            top: 44px;
+            left: 0;
+            width: 72px;
+            height: 18px;
+            background: #ffffff;
+            border: 6px solid #000;
+            border-top: none;
+            z-index: 4;
+        }
+
+        /* Body/Dress (Pink) */
+        .pixel-body {
+            position: absolute;
+            top: 56px;
+            left: 12px;
+            width: 48px;
+            height: 48px;
+            background: #ffc0cb;
+            border: 6px solid #000;
+            box-shadow: inset -6px -6px 0 #ff99aa;
+            z-index: 1;
+        }
+
+        /* Arms (Pink Sleeves) */
+        .pixel-arm-l, .pixel-arm-r {
+            position: absolute;
+            top: 62px;
+            width: 12px;
+            height: 24px;
+            background: #ffc0cb;
+            border: 6px solid #000;
+        }
+        .pixel-arm-l { left: -6px; }
+        .pixel-arm-r { right: -6px; }
+
+        /* Hands (Skin) */
+        .pixel-hand {
+            position: absolute;
+            bottom: -10px;
+            left: -6px;
+            width: 12px;
+            height: 10px;
+            background: #ffdbac;
+            border: 6px solid #000;
+        }
+
+        /* --- CHATBOX --- */
+        .chatbox {
+            position: relative;
+            background: white;
+            border: 6px solid #000;
+            padding: 20px;
+            width: 100%;
+            min-height: 100px;
+            border-radius: 10px;
+            box-shadow: 8px 8px 0 rgba(0,0,0,0.2);
+            font-size: 14px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .chatbox::before {
+            content: '';
+            position: absolute;
+            top: -24px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 12px;
+            border-style: solid;
+            border-color: transparent transparent #000 transparent;
+        }
+
+        .chatbox::after {
+            content: '';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 10px;
+            border-style: solid;
+            border-color: transparent transparent white transparent;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 15px;
+            background: #000;
+            margin-left: 5px;
+            animation: blink 0.5s infinite;
+        }
+
+        .nav-btn {
+            font-size: 1rem;
+            color: white;
+            background-color: #eb4a9b;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-family: 'Press Start 2P', monospace;
+            display: none;
+            margin-top: 10px;
+        }
+
+        .nav-btn:hover {
+            background-color: white;
+            color: #eb4a9b;
+        }
+
+        @keyframes bounce {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-10px); }
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Confetti reuse */
+        .pixel-confetti {
+            position: absolute;
+            top: -30px;
+            animation: pixelFall linear infinite;
+            z-index: -1;
+        }
+        .p1 { left: 10%; width: 16px; height: 16px; background: #eb4a9b; animation-duration: 3s; }
+        .p2 { left: 30%; width: 24px; height: 24px; background: white; animation-duration: 4.5s; }
+        .p3 { left: 70%; width: 16px; height: 16px; background: #eb4a9b; animation-duration: 3.5s; }
+        .p4 { left: 90%; width: 24px; height: 24px; background: white; animation-duration: 5s; }
+
+        @keyframes pixelFall {
+            0% { top: -50px; transform: translateX(0); }
+            50% { transform: translateX(20px); }
+            100% { top: 105vh; transform: translateX(-20px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="pixel-confetti p1"></div>
+    <div class="pixel-confetti p2"></div>
+    <div class="pixel-confetti p3"></div>
+    <div class="pixel-confetti p4"></div>
+
+    <div class="container">
+        <!-- 8-BIT PIXEL HIJABI -->
+        <div class="pixel-hijabi">
+            <div class="hijab-top">
+                <div class="face-area">
+                    <div class="pixel-eyes"></div>
+                    <div class="pixel-blush"></div>
+                </div>
+            </div>
+            <div class="hijab-bottom"></div>
+            <div class="pixel-body"></div>
+            <div class="pixel-arm-l"><div class="pixel-hand"></div></div>
+            <div class="pixel-arm-r"><div class="pixel-hand"></div></div>
+        </div>
+
+        <div class="chatbox">
+            <span id="wishes-text"></span><span class="cursor" id="cursor"></span>
+        </div>
+
+        <a href="gift.html" class="nav-btn" id="gift-btn">Go to Gift!</a>
+    </div>
+
+    <script>
+        // EDIT UCAPAN ANDA DI SINI / EDIT YOUR WISHES HERE
+        const text = "Happy birthday! May Allah bless you with success in this dunya and akhirat. I pray that all your dreams and ambitions come true, and may you be blessed with a long, happy life. Keep being the amazing, solehah daughter to your parents, and never stop being the kind soul that you are. Have the best day!. Stay awesome! :D";
+        
+        const wishesSpan = document.getElementById('wishes-text');
+        const giftBtn = document.getElementById('gift-btn');
+        const cursor = document.getElementById('cursor');
+        
+        const words = text.split(' ');
+        let index = 0;
+
+        function typeWriter() {
+            if (index < words.length) {
+                wishesSpan.innerHTML += words[index] + " ";
+                index++;
+                setTimeout(typeWriter, 250); 
+            } else {
+                cursor.style.display = 'none';
+                giftBtn.style.display = 'inline-block';
+            }
+        }
+
+        window.onload = () => {
+            setTimeout(typeWriter, 1000);
+        };
+    </script>
+</body>
+</html>
